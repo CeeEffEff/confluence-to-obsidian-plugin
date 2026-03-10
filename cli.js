@@ -14811,7 +14811,9 @@ var Page = class {
     if (this.fileName === "index.html") {
       return "index.md";
     }
-    return Page.normalizeFileName(this.heading) + ".md";
+    const idMatch = this.fileBaseName.match(/^(\d+)-/);
+    const normalized = Page.normalizeFileName(this.heading);
+    return idMatch ? idMatch[1] + "-" + normalized + ".md" : normalized + ".md";
   }
   static normalizeFileName(name) {
     const nn = name.replace(/[\\\/()\:\;\<\?\.&]/g, "_");
